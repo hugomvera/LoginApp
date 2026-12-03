@@ -1,0 +1,11 @@
+ on dec 3 i did almost 100 lines of code 
+
+ tommorow i should wokr on the button since i cant stylused it 
+
+ prpably need to look at naviation in react native
+
+ i aso need to read on the presssable or touchekble opacity
+
+ so its 1:30 am i am going to sleep until tommroorw 
+
+need to look at presseable or <TouchableOpacity> 
