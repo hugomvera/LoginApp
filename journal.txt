@@ -8,4 +8,9 @@
 
  so its 1:30 am i am going to sleep until tommroorw 
 
-need to look at presseable or <TouchableOpacity> 
+need to look at presseable or <TouchableOpacity>
+need to think about the need help password wofklow
+
+i need to look up how to set up a microservice wiht fastpi at some point 
+
+i am done after 1:49 pm i want to go to bed sleep now.  
