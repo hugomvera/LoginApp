@@ -37,5 +37,26 @@ export async function getUser(userName, userPassword) {
   }
 }
 
+export async function createUser(userName, userPassword) {
+  const url =
+    'http://10.0.2.2:8005' +
+    //const url ='http://127.0.0.1:8005'
+    '/create-user/' +
+    userName +
+    '?password=' +
+    userPassword;
+  try {
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`Response status: ${response.status}`);
+    }
+
+    const result = await response.json();
+    console.log(result);
+  } catch (error) {
+    console.error(error.message);
+  }
+}
+
 //getData();
 //getUser('hugo', '123');

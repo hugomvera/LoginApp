@@ -11,6 +11,10 @@ export default function DetailsScreen() {
       <Button screen="Home">Go to Home</Button>
 
       <Link screen="Login">Go to Login</Link>
+
+      <Button screen="CreateAccount">Create account</Button>
+
+      <Link screen="CreateAccount">Go to create account</Link>
     </View>
   );
 }

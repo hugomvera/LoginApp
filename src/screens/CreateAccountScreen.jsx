@@ -9,6 +9,10 @@ import {
   ScrollView,
   Linking,
 } from 'react-native';
+import { Link } from '@react-navigation/native';
+import { Button } from '@react-navigation/elements';
+
+import { getData, createUser } from './GetData';
 
 const BLUE = '#0B6EFD';
 const PURPLE = '#6B3FA0';
@@ -136,8 +140,39 @@ export default function CreateAccountScreen({
             (!agreed || !email || !password) && styles.nextDisabled,
           ]}
           disabled={!agreed || !email || !password}
+          onPress={() => {
+            const g = getData();
+            console.log(g);
+            const g1 = createUser(email, password);
+            console.log(
+              'called createUser function the following line is what it returns',
+            );
+            console.log(g1);
+            //TODO need to read docomentation how to open a screen without the link so it will open when i want to not when the user clicks the link
+            //i stream like 6 hrs today i am going to call it a day 2 before and 4 now
+            //
+            //
+            //returns a json object like
+            //{
+            //   "created": false,
+            //   "user_name": "ujihhuihuihjihuasdfasdf"
+            //}
+
+            if (g1.created) {
+              console.log('user was created');
+              //TODO if the user was created sucesfully then jump to the next screen being the login screen
+            } else {
+              console.log('the user was not  created');
+              //TODO need to make a red text saying the user already exists and make text bright red under so whe the user click it takes the to the login screen
+            }
+          }}
         >
-          <Text style={styles.nextText}>Next</Text>
+          <Link
+            screen="Login"
+            style={styles.nextText}
+          >
+            Next
+          </Link>
         </TouchableOpacity>
       </View>
     </SafeAreaView>
