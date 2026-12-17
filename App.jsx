@@ -5,6 +5,8 @@ import HomeScreen from './src/screens/HomeScreen';
 import DetailsScreen from './src/screens/DetailsScreen';
 
 import LoginScreen from './src/screens/LoginScreen';
+import CreateAccountScreen from './src/screens/CreateAccountScreen';
+
 const Stack = createNativeStackNavigator();
 
 function RootStack() {
@@ -25,6 +27,12 @@ function RootStack() {
         component={DetailsScreen}
         options={{ title: 'Details' }}
       />
+      <Stack.Screen
+        name="CreateAccount"
+        component={CreateAccountScreen}
+        options={{ title: 'Create Account' }}
+      />
+
       <Stack.Screen
         name="Login"
         component={LoginScreen}
