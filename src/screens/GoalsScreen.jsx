@@ -26,6 +26,17 @@ const GOALS = [
 
 const WEIGHT_GOALS = ['Lose weight', 'Maintain weight', 'Gain weight'];
 
+const GOAL_ROUTE_MAP = {
+  'Lose weight': 'LoseWeight',
+  'Maintain weight': 'MaintainWeight',
+  'Gain weight': 'GainWeight',
+  'Gain muscle': 'GainMuscle',
+  'Modify my diet': 'ModifyDiet',
+  'Plan meals': 'PlanMeals',
+  'Anti-inflammatory eating': 'AntiInflammatoryEating',
+  'Track vitamin intake': 'TrackVitaminIntake',
+};
+
 const PURPLE = '#6D28D9';
 
 export default function GoalsScreen({ navigation, route }) {
@@ -77,9 +88,21 @@ export default function GoalsScreen({ navigation, route }) {
   };
 
   const onNext = () => {
-    navigation.navigate('NextScreen', {
+    const goalQueue = selectedGoals
+      .map(goal => GOAL_ROUTE_MAP[goal])
+      .filter(Boolean);
+
+    if (goalQueue.length === 0) {
+      return;
+    }
+
+    const firstRoute = goalQueue[0];
+
+    navigation.navigate(firstRoute, {
       userFirstName,
       selectedGoals,
+      goalQueue,
+      goalIndex: 0,
     });
   };
 
