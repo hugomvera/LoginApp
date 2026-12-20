@@ -6,6 +6,8 @@ import HomeScreen from './src/screens/HomeScreen';
 //second screen asking for user's name
 //guessing lowering the trheshhold to get user informaiotn
 import NameScreen from './src/screens/NameScreen';
+//the third screen is the Goals
+import GoalsScreen from './src/screens/GoalsScreen';
 
 import DetailsScreen from './src/screens/DetailsScreen';
 
@@ -39,6 +41,11 @@ function RootStack() {
         options={{ title: 'Name' }}
       />
 
+      <Stack.Screen
+        name="Goals"
+        component={GoalsScreen}
+        options={{ title: 'Goals' }}
+      />
       <Stack.Screen
         name="Details"
         component={DetailsScreen}
