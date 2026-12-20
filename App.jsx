@@ -19,6 +19,13 @@ import GainWeightScreen from './src/screens/GainWeightScreen';
 import LoseWeightScreen from './src/screens/LoseWeightScreen';
 import MaintainWeightScreen from './src/screens/MaintainWeightScreen';
 
+import AntiInflammatoryEatingScreen from './src/screens/AntiInflammatoryEatingScreen';
+import GainMuscleScreen from './src/screens/GainMuscleScreen';
+import GoalsRealTalkScreen from './src/screens/GoalsRealTalkScreen';
+import ModifyDietScreen from './src/screens/ModifyDietScreen';
+import PlanMealsScreen from './src/screens/PlanMealsScreen';
+import TrackVitaminIntakeScreen from './src/screens/TrackVitaminIntakeScreen';
+
 const Stack = createNativeStackNavigator();
 
 function RootStack() {
@@ -79,6 +86,42 @@ function RootStack() {
         name="MaintainWeight"
         component={MaintainWeightScreen}
         options={{ title: 'MaintianWeight Screen' }}
+      />
+
+      <Stack.Screen
+        name="AntiInflammatoryEating"
+        component={AntiInflammatoryEatingScreen}
+        options={{ title: 'AntiInflammatoryEating Screen' }}
+      />
+
+      <Stack.Screen
+        name="GainMuscle"
+        component={GainMuscleScreen}
+        options={{ title: 'GainMuscle Screen' }}
+      />
+
+      <Stack.Screen
+        name="GoalsRealTalk"
+        component={GoalsRealTalkScreen}
+        options={{ title: 'GoalsRealTalk Screen' }}
+      />
+
+      <Stack.Screen
+        name="ModifyDiet"
+        component={ModifyDietScreen}
+        options={{ title: 'ModifyDiet Screen' }}
+      />
+
+      <Stack.Screen
+        name="PlanMeals"
+        component={PlanMealsScreen}
+        options={{ title: 'PlanMeals Screen' }}
+      />
+
+      <Stack.Screen
+        name="TrackVitaminIntake"
+        component={TrackVitaminIntakeScreen}
+        options={{ title: 'TrackVitaminIntake Screen' }}
       />
     </Stack.Navigator>
   );
