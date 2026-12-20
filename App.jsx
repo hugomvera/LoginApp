@@ -7,6 +7,7 @@ import DetailsScreen from './src/screens/DetailsScreen';
 import LoginScreen from './src/screens/LoginScreen';
 import CreateAccountScreen from './src/screens/CreateAccountScreen';
 
+import GainWeightScreen from './src/screens/GainWeightScreen';
 const Stack = createNativeStackNavigator();
 
 function RootStack() {
@@ -37,6 +38,12 @@ function RootStack() {
         name="Login"
         component={LoginScreen}
         options={{ title: 'Login Screen' }}
+      />
+
+      <Stack.Screen
+        name="GainWeight"
+        component={GainWeightScreen}
+        options={{ title: 'GainWeight Screen' }}
       />
     </Stack.Navigator>
   );
