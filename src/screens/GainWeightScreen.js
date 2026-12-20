@@ -1,0 +1,347 @@
+import React from 'react';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  SafeAreaView,
+  StatusBar,
+  Dimensions,
+} from 'react-native';
+import LinearGradient from 'react-native-linear-gradient';
+import Svg, {
+  Path,
+  Line,
+  Circle,
+  Defs,
+  LinearGradient as SvgLinearGradient,
+  Stop,
+} from 'react-native-svg';
+import { NavigationController } from './NavigationController';
+
+const { width: SCREEN_WIDTH } = Dimensions.get('window');
+const CARD_HORIZONTAL_PADDING = 20;
+const CARD_INNER_WIDTH = SCREEN_WIDTH - CARD_HORIZONTAL_PADDING * 2 - 32;
+const CHART_HEIGHT = 170;
+
+export default function GainWeightScreen({ onBack, onContinue }) {
+  // Smooth upward curve with small dips/plateaus
+  const linePath = `
+    M 12 138
+    C 45 138, 65 96, 95 104
+    C 122 112, 138 78, 165 86
+    C 192 94, 212 56, 240 62
+    C 268 68, 288 38, 315 26
+  `;
+
+  const areaPath = `${linePath} L 315 ${CHART_HEIGHT} L 12 ${CHART_HEIGHT} Z`;
+
+  return (
+    <LinearGradient
+      colors={['#430E9D', '#5B21B6', '#7C3AED']}
+      locations={[0, 0.55, 1]}
+      style={styles.container}
+    >
+      <StatusBar
+        barStyle="light-content"
+        backgroundColor="#430E9D"
+      />
+      <SafeAreaView style={styles.safeArea}>
+        {/* Header & Segmented Progress Bar */}
+        <View style={styles.header}>
+          <Text style={styles.headerTitle}>Your Goals</Text>
+          <View style={styles.progressRow}>
+            <View
+              style={[
+                styles.progressSegment,
+                styles.segmentTiny,
+                styles.segmentActive,
+              ]}
+            />
+            <View
+              style={[
+                styles.progressSegment,
+                styles.segmentWide,
+                styles.segmentActive,
+              ]}
+            />
+            <View style={[styles.progressSegment, styles.segmentMid]} />
+            <View style={[styles.progressSegment, styles.segmentMid]} />
+            <View style={[styles.progressSegment, styles.segmentTiny]} />
+          </View>
+        </View>
+
+        {/* Main Content */}
+        <View style={styles.content}>
+          <Text style={styles.kicker}>The steady build:</Text>
+          <Text style={styles.headline}>Building weight takes{'\n'}time.</Text>
+          <Text style={styles.subtitle}>
+            Whether adding healthy mass or gaining muscle, progress isn’t
+            instant. We’ll guide you through consistent fuel, training, and
+            steady, sustainable gains.
+          </Text>
+
+          {/* Upward Progress Curve Card */}
+          <View style={styles.chartCard}>
+            <Text style={styles.chartLabel}>Expected progress curve</Text>
+
+            <View style={styles.chartWrapper}>
+              <Svg
+                width={CARD_INNER_WIDTH}
+                height={CHART_HEIGHT}
+                viewBox={`0 0 330 ${CHART_HEIGHT}`}
+              >
+                <Defs>
+                  <SvgLinearGradient
+                    id="gainGrad"
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="1"
+                  >
+                    <Stop
+                      offset="0%"
+                      stopColor="#FFFFFF"
+                      stopOpacity="0.6"
+                    />
+                    <Stop
+                      offset="65%"
+                      stopColor="#C4B5FD"
+                      stopOpacity="0.25"
+                    />
+                    <Stop
+                      offset="100%"
+                      stopColor="#7C3AED"
+                      stopOpacity="0"
+                    />
+                  </SvgLinearGradient>
+                </Defs>
+
+                {/* Vertical Dashed Milestone Lines */}
+                <Line
+                  x1="105"
+                  y1="10"
+                  x2="105"
+                  y2={CHART_HEIGHT - 10}
+                  stroke="rgba(255,255,255,0.28)"
+                  strokeWidth="1.5"
+                  strokeDasharray="4 6"
+                />
+                <Line
+                  x1="230"
+                  y1="10"
+                  x2="230"
+                  y2={CHART_HEIGHT - 10}
+                  stroke="rgba(255,255,255,0.28)"
+                  strokeWidth="1.5"
+                  strokeDasharray="4 6"
+                />
+
+                {/* Filled Gradient Area */}
+                <Path
+                  d={areaPath}
+                  fill="url(#gainGrad)"
+                />
+
+                {/* Main Upward Curve Line */}
+                <Path
+                  d={linePath}
+                  fill="none"
+                  stroke="#FFFFFF"
+                  strokeWidth="3.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+
+                {/* Starting Point Halo + Dot */}
+                <Circle
+                  cx="12"
+                  cy="138"
+                  r="10"
+                  fill="rgba(255,255,255,0.25)"
+                />
+                <Circle
+                  cx="12"
+                  cy="138"
+                  r="5"
+                  fill="#FFFFFF"
+                />
+              </Svg>
+            </View>
+
+            <View style={styles.chartAxisRow}>
+              <Text style={styles.axisText}>Today</Text>
+              <Text style={styles.axisText}>6 Months</Text>
+            </View>
+          </View>
+
+          <Text style={styles.psText}>
+            P.S. Consistent nourishment and patience build lasting strength.
+            You’re on the right path! 💪
+          </Text>
+        </View>
+
+        {/* Bottom Navigation Footer */}
+        <View style={styles.footer}>
+          <TouchableOpacity
+            onPress={() => (onBack ? onBack() : NavigationController.goBack())}
+            style={styles.backButton}
+            activeOpacity={0.7}
+            accessibilityLabel="Go back"
+          >
+            <Text style={styles.backArrow}>←</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            onPress={() =>
+              onContinue
+                ? onContinue()
+                : NavigationController.goTo('NextOnboardingStep', {
+                    goal: 'gain_weight',
+                  })
+            }
+            style={styles.continueButton}
+            activeOpacity={0.85}
+          >
+            <Text style={styles.continueText}>Continue</Text>
+          </TouchableOpacity>
+        </View>
+      </SafeAreaView>
+    </LinearGradient>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  safeArea: {
+    flex: 1,
+    justifyContent: 'space-between',
+  },
+  header: {
+    paddingHorizontal: 20,
+    paddingTop: 12,
+    alignItems: 'center',
+  },
+  headerTitle: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: '600',
+    marginBottom: 20,
+  },
+  progressRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    width: '100%',
+    gap: 8,
+  },
+  progressSegment: {
+    height: 4,
+    borderRadius: 2,
+    backgroundColor: 'rgba(255, 255, 255, 0.25)',
+  },
+  segmentActive: {
+    backgroundColor: '#FFFFFF',
+  },
+  segmentTiny: {
+    flex: 0.4,
+  },
+  segmentWide: {
+    flex: 4,
+  },
+  segmentMid: {
+    flex: 2.2,
+  },
+  content: {
+    paddingHorizontal: 24,
+    marginTop: 24,
+  },
+  kicker: {
+    color: 'rgba(255, 255, 255, 0.85)',
+    fontSize: 20,
+    fontWeight: '600',
+    marginBottom: 8,
+  },
+  headline: {
+    color: '#FFFFFF',
+    fontSize: 34,
+    fontWeight: '800',
+    lineHeight: 40,
+    marginBottom: 14,
+  },
+  subtitle: {
+    color: 'rgba(255, 255, 255, 0.9)',
+    fontSize: 17,
+    lineHeight: 24,
+    marginBottom: 28,
+  },
+  chartCard: {
+    backgroundColor: 'rgba(255, 255, 255, 0.12)',
+    borderColor: 'rgba(255, 255, 255, 0.22)',
+    borderWidth: 1,
+    borderRadius: 16,
+    padding: 16,
+    marginBottom: 24,
+  },
+  chartLabel: {
+    color: 'rgba(255, 255, 255, 0.78)',
+    fontSize: 14,
+    fontWeight: '500',
+    marginBottom: 8,
+  },
+  chartWrapper: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginVertical: 4,
+  },
+  chartAxisRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: 4,
+  },
+  axisText: {
+    color: '#FFFFFF',
+    fontSize: 13,
+    fontWeight: '600',
+  },
+  psText: {
+    color: 'rgba(255, 255, 255, 0.92)',
+    fontSize: 14,
+    fontStyle: 'italic',
+    lineHeight: 20,
+    paddingHorizontal: 2,
+  },
+  footer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 20,
+    paddingBottom: 20,
+    paddingTop: 8,
+  },
+  backButton: {
+    width: 48,
+    height: 48,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 12,
+  },
+  backArrow: {
+    color: '#FFFFFF',
+    fontSize: 26,
+    fontWeight: '500',
+  },
+  continueButton: {
+    flex: 1,
+    height: 54,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 27,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  continueText: {
+    color: '#4C1D95',
+    fontSize: 17,
+    fontWeight: '700',
+  },
+});

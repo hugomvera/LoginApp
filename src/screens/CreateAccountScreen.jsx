@@ -9,8 +9,7 @@ import {
   ScrollView,
   Linking,
 } from 'react-native';
-import { Link } from '@react-navigation/native';
-import { Button } from '@react-navigation/elements';
+import { useNavigation } from '@react-navigation/native';
 
 import { getData, createUser } from './GetData';
 
@@ -22,15 +21,47 @@ const BORDER_GREY = '#D9D9D9';
 const TEXT_DARK = '#1A1A1A';
 const TEXT_MUTED = '#6B6B6B';
 
-export default function CreateAccountScreen({
-  onSkip,
-}: {
-  onSkip?: () => void,
-}) {
+export default function CreateAccountScreen({ onSkip }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [agreed, setAgreed] = useState(false);
   const [emailFocused, setEmailFocused] = useState(true);
+  const [doesAccountExist, setDoesAccountExist] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+
+  const navigation = useNavigation();
+
+  const handleCreateAccount = async () => {
+    if (submitting || !agreed || !email || !password) {
+      return;
+    }
+
+    setSubmitting(true);
+    setDoesAccountExist(false);
+
+    try {
+      const g = await getData();
+      console.log(g);
+
+      const g1 = await createUser(email, password);
+      console.log(
+        'called createUser function the following line is what it returns',
+      );
+      console.log(g1);
+
+      if (g1?.created) {
+        console.log('user was created');
+        navigation.navigate('Login');
+      } else {
+        console.log('the user was not created');
+        setDoesAccountExist(true);
+      }
+    } catch (err) {
+      console.error('Error creating user:', err);
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   return (
     <SafeAreaView style={styles.safe}>
@@ -62,7 +93,10 @@ export default function CreateAccountScreen({
         <TextInput
           style={[styles.input, emailFocused && styles.inputFocused]}
           value={email}
-          onChangeText={setEmail}
+          onChangeText={text => {
+            setEmail(text);
+            if (doesAccountExist) setDoesAccountExist(false);
+          }}
           onFocus={() => setEmailFocused(true)}
           onBlur={() => setEmailFocused(false)}
           keyboardType="email-address"
@@ -75,7 +109,10 @@ export default function CreateAccountScreen({
         <TextInput
           style={styles.input}
           value={password}
-          onChangeText={setPassword}
+          onChangeText={text => {
+            setPassword(text);
+            if (doesAccountExist) setDoesAccountExist(false);
+          }}
           secureTextEntry
         />
         <Text style={styles.helper}>10 characters minimum</Text>
@@ -124,6 +161,17 @@ export default function CreateAccountScreen({
             Use app without registering account
           </Text>
         </TouchableOpacity>
+
+        {doesAccountExist && (
+          <TouchableOpacity
+            onPress={() => navigation.navigate('Login')}
+            style={styles.skipButton}
+          >
+            <Text style={styles.skipToLogin}>
+              The account already exist Click Here To Login
+            </Text>
+          </TouchableOpacity>
+        )}
       </ScrollView>
 
       {/* Footer */}
@@ -131,48 +179,22 @@ export default function CreateAccountScreen({
         <TouchableOpacity
           style={styles.backButton}
           accessibilityLabel="Back"
+          onPress={() => navigation.goBack()}
         >
           <Text style={styles.backArrow}>←</Text>
         </TouchableOpacity>
         <TouchableOpacity
           style={[
             styles.nextButton,
-            (!agreed || !email || !password) && styles.nextDisabled,
+            (!agreed || !email || !password || submitting) &&
+              styles.nextDisabled,
           ]}
-          disabled={!agreed || !email || !password}
-          onPress={() => {
-            const g = getData();
-            console.log(g);
-            const g1 = createUser(email, password);
-            console.log(
-              'called createUser function the following line is what it returns',
-            );
-            console.log(g1);
-            //TODO need to read docomentation how to open a screen without the link so it will open when i want to not when the user clicks the link
-            //i stream like 6 hrs today i am going to call it a day 2 before and 4 now
-            //
-            //
-            //returns a json object like
-            //{
-            //   "created": false,
-            //   "user_name": "ujihhuihuihjihuasdfasdf"
-            //}
-
-            if (g1.created) {
-              console.log('user was created');
-              //TODO if the user was created sucesfully then jump to the next screen being the login screen
-            } else {
-              console.log('the user was not  created');
-              //TODO need to make a red text saying the user already exists and make text bright red under so whe the user click it takes the to the login screen
-            }
-          }}
+          disabled={!agreed || !email || !password || submitting}
+          onPress={handleCreateAccount}
         >
-          <Link
-            screen="Login"
-            style={styles.nextText}
-          >
-            Next
-          </Link>
+          <Text style={styles.nextText}>
+            {submitting ? 'Creating...' : 'Next'}
+          </Text>
         </TouchableOpacity>
       </View>
     </SafeAreaView>
@@ -273,6 +295,11 @@ const styles = StyleSheet.create({
   skipText: {
     fontSize: 12,
     color: TEXT_MUTED,
+    textDecorationLine: 'underline',
+  },
+  skipToLogin: {
+    fontSize: 15,
+    color: 'red',
     textDecorationLine: 'underline',
   },
 

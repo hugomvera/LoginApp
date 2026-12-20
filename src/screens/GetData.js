@@ -11,6 +11,7 @@ export async function getData() {
     //closing the stream need to do some arons
     const result = await response.json();
     console.log(result);
+    return result;
   } catch (error) {
     console.error(error.message);
   }
@@ -32,6 +33,7 @@ export async function getUser(userName, userPassword) {
 
     const result = await response.json();
     console.log(result);
+    return result;
   } catch (error) {
     console.error(error.message);
   }
@@ -53,6 +55,7 @@ export async function createUser(userName, userPassword) {
 
     const result = await response.json();
     console.log(result);
+    return result;
   } catch (error) {
     console.error(error.message);
   }
