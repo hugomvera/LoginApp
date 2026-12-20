@@ -13,25 +13,26 @@ import Svg, {
   Path,
   Line,
   Circle,
+  Rect,
   Defs,
   LinearGradient as SvgLinearGradient,
   Stop,
 } from 'react-native-svg';
+//import { NavigationController } from './NavigationController';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 const CARD_HORIZONTAL_PADDING = 20;
 const CARD_INNER_WIDTH = SCREEN_WIDTH - CARD_HORIZONTAL_PADDING * 2 - 32;
 const CHART_HEIGHT = 170;
 
-export default function GoalsRealTalkScreen({ onBack, onContinue }) {
-  // Smooth downward curve with realistic bumps/plateaus
+export default function MaintainWeightScreen({ onBack, onContinue }) {
+  // Gentle wave oscillating around a steady target line (y = 85)
   const linePath = `
-    M 12 28
-    C 45 28, 65 88, 95 78
-    C 120 70, 130 58, 155 72
-    C 182 88, 195 114, 215 102
-    C 235 90, 245 86, 265 112
-    C 282 134, 298 130, 315 148
+    M 12 86
+    C 42 74, 65 96, 95 84
+    C 122 73, 140 94, 168 85
+    C 196 76, 218 96, 248 82
+    C 272 72, 294 90, 315 84
   `;
 
   const areaPath = `${linePath} L 315 ${CHART_HEIGHT} L 12 ${CHART_HEIGHT} Z`;
@@ -73,18 +74,18 @@ export default function GoalsRealTalkScreen({ onBack, onContinue }) {
 
         {/* Main Content */}
         <View style={styles.content}>
-          <Text style={styles.kicker}>The honest truth:</Text>
+          <Text style={styles.kicker}>The smart approach:</Text>
           <Text style={styles.headline}>
-            Weight loss isn’t a{'\n'}straight line.
+            Maintenance is{'\n'}about balance.
           </Text>
           <Text style={styles.subtitle}>
-            There will be highs, lows, and plateaus—but we’re here to guide and
-            encourage you through every step until you reach your target.
+            A few pounds up or down from water, meals, and training is
+            completely normal. We’ll help you stay locked in your healthy range.
           </Text>
 
-          {/* Progress Curve Card */}
+          {/* Steady Range Chart Card */}
           <View style={styles.chartCard}>
-            <Text style={styles.chartLabel}>Expected progress curve</Text>
+            <Text style={styles.chartLabel}>Target maintenance range</Text>
 
             <View style={styles.chartWrapper}>
               <Svg
@@ -94,7 +95,7 @@ export default function GoalsRealTalkScreen({ onBack, onContinue }) {
               >
                 <Defs>
                   <SvgLinearGradient
-                    id="areaGrad"
+                    id="maintainGrad"
                     x1="0"
                     y1="0"
                     x2="0"
@@ -103,12 +104,12 @@ export default function GoalsRealTalkScreen({ onBack, onContinue }) {
                     <Stop
                       offset="0%"
                       stopColor="#FFFFFF"
-                      stopOpacity="0.65"
+                      stopOpacity="0.45"
                     />
                     <Stop
                       offset="65%"
                       stopColor="#C4B5FD"
-                      stopOpacity="0.28"
+                      stopOpacity="0.18"
                     />
                     <Stop
                       offset="100%"
@@ -118,22 +119,43 @@ export default function GoalsRealTalkScreen({ onBack, onContinue }) {
                   </SvgLinearGradient>
                 </Defs>
 
-                {/* Vertical Dashed Milestone Lines */}
+                {/* Shaded Healthy Maintenance Band */}
+                <Rect
+                  x="12"
+                  y="62"
+                  width="303"
+                  height="46"
+                  rx="8"
+                  fill="rgba(255,255,255,0.10)"
+                />
+
+                {/* Dashed Center Target Line */}
+                <Line
+                  x1="12"
+                  y1="85"
+                  x2="315"
+                  y2="85"
+                  stroke="rgba(255,255,255,0.45)"
+                  strokeWidth="1.5"
+                  strokeDasharray="5 6"
+                />
+
+                {/* Vertical Milestone Lines */}
                 <Line
                   x1="105"
-                  y1="10"
+                  y1="14"
                   x2="105"
-                  y2={CHART_HEIGHT - 10}
-                  stroke="rgba(255,255,255,0.28)"
+                  y2={CHART_HEIGHT - 14}
+                  stroke="rgba(255,255,255,0.22)"
                   strokeWidth="1.5"
                   strokeDasharray="4 6"
                 />
                 <Line
                   x1="230"
-                  y1="10"
+                  y1="14"
                   x2="230"
-                  y2={CHART_HEIGHT - 10}
-                  stroke="rgba(255,255,255,0.28)"
+                  y2={CHART_HEIGHT - 14}
+                  stroke="rgba(255,255,255,0.22)"
                   strokeWidth="1.5"
                   strokeDasharray="4 6"
                 />
@@ -141,10 +163,10 @@ export default function GoalsRealTalkScreen({ onBack, onContinue }) {
                 {/* Filled Gradient Area */}
                 <Path
                   d={areaPath}
-                  fill="url(#areaGrad)"
+                  fill="url(#maintainGrad)"
                 />
 
-                {/* Main Curve Line */}
+                {/* Main Steady Curve */}
                 <Path
                   d={linePath}
                   fill="none"
@@ -157,14 +179,28 @@ export default function GoalsRealTalkScreen({ onBack, onContinue }) {
                 {/* Starting Point Halo + Dot */}
                 <Circle
                   cx="12"
-                  cy="28"
+                  cy="86"
                   r="10"
                   fill="rgba(255,255,255,0.25)"
                 />
                 <Circle
                   cx="12"
-                  cy="28"
+                  cy="86"
                   r="5"
+                  fill="#FFFFFF"
+                />
+
+                {/* End Point Dot */}
+                <Circle
+                  cx="315"
+                  cy="84"
+                  r="8"
+                  fill="rgba(255,255,255,0.22)"
+                />
+                <Circle
+                  cx="315"
+                  cy="84"
+                  r="4"
                   fill="#FFFFFF"
                 />
               </Svg>
@@ -177,15 +213,18 @@ export default function GoalsRealTalkScreen({ onBack, onContinue }) {
           </View>
 
           <Text style={styles.psText}>
-            P.S. Taking that first step is the toughest part. You’re already
-            moving forward! 🚀
+            P.S. Consistency beats perfection. Keeping your habits steady is the
+            real win! ✨
           </Text>
         </View>
 
         {/* Bottom Navigation Footer */}
         <View style={styles.footer}>
           <TouchableOpacity
-            onPress={onBack}
+            onPress={
+              () => console.log('button presed')
+              //  onBack ? onBack() : NavigationController.goBack()
+            }
             style={styles.backButton}
             activeOpacity={0.7}
             accessibilityLabel="Go back"
@@ -194,7 +233,16 @@ export default function GoalsRealTalkScreen({ onBack, onContinue }) {
           </TouchableOpacity>
 
           <TouchableOpacity
-            onPress={onContinue}
+            onPress={
+              () => {
+                console.log('test');
+              }
+              //onContinue
+              //</View> ? onContinue()
+              //: NavigationController.goTo('NextOnboardingStep', {
+              //  goal: 'maintain_weight',
+              // })
+            }
             style={styles.continueButton}
             activeOpacity={0.85}
           >
