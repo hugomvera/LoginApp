@@ -66,7 +66,7 @@ export default function GoalWeightScreen({ navigation, route }) {
     //   return;
     // }
 
-    navigation.navigate('GoalWeightScreen', {
+    navigation.navigate('CreateAccount', {
       ...previousData,
       heightUnit,
       heightFeet: heightFeet.trim(),
