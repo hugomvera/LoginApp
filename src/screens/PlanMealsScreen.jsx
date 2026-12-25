@@ -17,7 +17,7 @@ import Svg, {
   LinearGradient as SvgLinearGradient,
   Stop,
 } from 'react-native-svg';
-import { NavigationController } from './NavigationController';
+import { navigationActions } from './navigationActions';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 const CARD_HORIZONTAL_PADDING = 20;
@@ -34,7 +34,12 @@ const DAYS = [
   { label: 'S', height: 120 },
 ];
 
-export default function PlanMealsScreen({ onBack, onContinue }) {
+export default function PlanMealsScreen({
+  navigation,
+  route,
+  onBack,
+  onContinue,
+}) {
   const barWidth = 24;
   const gap = 18;
   const totalWidth = DAYS.length * barWidth + (DAYS.length - 1) * gap;
@@ -185,7 +190,9 @@ export default function PlanMealsScreen({ onBack, onContinue }) {
         {/* Bottom Navigation Footer */}
         <View style={styles.footer}>
           <TouchableOpacity
-            onPress={() => (onBack ? onBack() : NavigationController.goBack())}
+            onPress={() =>
+              onBack ? onBack() : navigationActions.goBack(navigation)
+            }
             style={styles.backButton}
             activeOpacity={0.7}
             accessibilityLabel="Go back"
@@ -197,7 +204,7 @@ export default function PlanMealsScreen({ onBack, onContinue }) {
             onPress={() =>
               onContinue
                 ? onContinue()
-                : NavigationController.goTo('NextOnboardingStep', {
+                : navigationActions.goToNextGoalScreen(navigation, route, {
                     goal: 'plan_meals',
                   })
             }

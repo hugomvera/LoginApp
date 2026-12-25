@@ -17,13 +17,14 @@ import Svg, {
   LinearGradient as SvgLinearGradient,
   Stop,
 } from 'react-native-svg';
+import { navigationActions } from './navigationActions';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 const CARD_HORIZONTAL_PADDING = 20;
 const CARD_INNER_WIDTH = SCREEN_WIDTH - CARD_HORIZONTAL_PADDING * 2 - 32;
 const CHART_HEIGHT = 170;
 
-export default function GoalsRealTalkScreen({ onBack, onContinue }) {
+export default function GoalsRealTalkScreen({ navigation, route }) {
   // Smooth downward curve with realistic bumps/plateaus
   const linePath = `
     M 12 28
@@ -185,7 +186,7 @@ export default function GoalsRealTalkScreen({ onBack, onContinue }) {
         {/* Bottom Navigation Footer */}
         <View style={styles.footer}>
           <TouchableOpacity
-            onPress={onBack}
+            onPress={() => navigationActions.goBack(navigation)}
             style={styles.backButton}
             activeOpacity={0.7}
             accessibilityLabel="Go back"
@@ -194,7 +195,9 @@ export default function GoalsRealTalkScreen({ onBack, onContinue }) {
           </TouchableOpacity>
 
           <TouchableOpacity
-            onPress={onContinue}
+            onPress={() =>
+              navigationActions.goToNextGoalScreen(navigation, route)
+            }
             style={styles.continueButton}
             activeOpacity={0.85}
           >

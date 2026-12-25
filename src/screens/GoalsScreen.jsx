@@ -88,13 +88,10 @@ export default function GoalsScreen({ navigation, route }) {
   };
 
   const onNext = () => {
-    const goalQueue = selectedGoals
-      .map(goal => GOAL_ROUTE_MAP[goal])
-      .filter(Boolean);
-
-    if (goalQueue.length === 0) {
-      return;
-    }
+    const goalQueue = [
+      ...selectedGoals.map(goal => GOAL_ROUTE_MAP[goal]).filter(Boolean),
+      'AboutYou',
+    ];
 
     const firstRoute = goalQueue[0];
 

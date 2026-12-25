@@ -19,12 +19,14 @@ import Svg, {
 } from 'react-native-svg';
 import { NavigationController } from './NavigationController';
 
+import { navigationActions } from './navigationActions';
+
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 const CARD_HORIZONTAL_PADDING = 20;
 const CARD_INNER_WIDTH = SCREEN_WIDTH - CARD_HORIZONTAL_PADDING * 2 - 32;
 const CHART_HEIGHT = 170;
 
-export default function GainMuscleScreen({ onBack, onContinue }) {
+export default function GainMuscleScreen({ navigation, route }) {
   // Stair-step upward curve representing progressive overload + recovery plateaus
   const linePath = `
     M 12 142
@@ -201,7 +203,7 @@ export default function GainMuscleScreen({ onBack, onContinue }) {
         {/* Bottom Navigation Footer */}
         <View style={styles.footer}>
           <TouchableOpacity
-            onPress={() => (onBack ? onBack() : NavigationController.goBack())}
+            onPress={() => navigationActions.goBack(navigation)}
             style={styles.backButton}
             activeOpacity={0.7}
             accessibilityLabel="Go back"
@@ -211,11 +213,7 @@ export default function GainMuscleScreen({ onBack, onContinue }) {
 
           <TouchableOpacity
             onPress={() =>
-              onContinue
-                ? onContinue()
-                : NavigationController.goTo('NextOnboardingStep', {
-                    goal: 'gain_muscle',
-                  })
+              navigationActions.goToNextGoalScreen(navigation, route)
             }
             style={styles.continueButton}
             activeOpacity={0.85}

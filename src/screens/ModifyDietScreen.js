@@ -18,14 +18,19 @@ import Svg, {
   LinearGradient as SvgLinearGradient,
   Stop,
 } from 'react-native-svg';
-import { NavigationController } from './NavigationController';
+import { navigationActions } from './navigationActions';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 const CARD_HORIZONTAL_PADDING = 20;
 const CARD_INNER_WIDTH = SCREEN_WIDTH - CARD_HORIZONTAL_PADDING * 2 - 32;
 const CHART_HEIGHT = 170;
 
-export default function ModifyDietScreen({ onBack, onContinue }) {
+export default function ModifyDietScreen({
+  navigation,
+  route,
+  onBack,
+  onContinue,
+}) {
   // Habit-adoption curve rising into a steady adherence band
   const linePath = `
     M 12 134
@@ -221,7 +226,9 @@ export default function ModifyDietScreen({ onBack, onContinue }) {
         {/* Bottom Navigation Footer */}
         <View style={styles.footer}>
           <TouchableOpacity
-            onPress={() => (onBack ? onBack() : NavigationController.goBack())}
+            onPress={() =>
+              onBack ? onBack() : navigationActions.goBack(navigation)
+            }
             style={styles.backButton}
             activeOpacity={0.7}
             accessibilityLabel="Go back"
@@ -233,7 +240,7 @@ export default function ModifyDietScreen({ onBack, onContinue }) {
             onPress={() =>
               onContinue
                 ? onContinue()
-                : NavigationController.goTo('NextOnboardingStep', {
+                : navigationActions.goToNextGoalScreen(navigation, route, {
                     goal: 'modify_diet',
                   })
             }
