@@ -26,13 +26,13 @@ import PlanMealsScreen from './src/screens/PlanMealsScreen';
 import TrackVitaminIntakeScreen from './src/screens/TrackVitaminIntakeScreen';
 
 import GoalWeightScreen from './src/screens/GoalWeightScreen';
-
+import LoadingScreen from './src/screens/LoadingScreen';
 const Stack = createNativeStackNavigator();
 
 function RootStack() {
   return (
     <Stack.Navigator
-      initialRouteName="Home"
+      initialRouteName="Loading"
       screenOptions={{
         headerStyle: { backgroundColor: 'tomato' },
         headerShown: false,
@@ -43,6 +43,12 @@ function RootStack() {
         component={HomeScreen}
         options={{ title: 'HomeScreen' }}
       />
+      <Stack.Screen
+        name="Loading"
+        component={LoadingScreen}
+        options={{ title: 'LoadingScreen' }}
+      />
+
       <Stack.Screen
         name="Name"
         component={NameScreen}

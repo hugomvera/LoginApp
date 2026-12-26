@@ -18,13 +18,14 @@ import Svg, {
   Stop,
 } from 'react-native-svg';
 import { NavigationController } from './NavigationController';
+import { navigationActions } from './navigationActions';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 const CARD_HORIZONTAL_PADDING = 20;
 const CARD_INNER_WIDTH = SCREEN_WIDTH - CARD_HORIZONTAL_PADDING * 2 - 32;
 const CHART_HEIGHT = 170;
 
-export default function GainWeightScreen({ onBack, onContinue }) {
+export default function GainWeightScreen({ navigation, route }) {
   // Smooth upward curve with small dips/plateaus
   const linePath = `
     M 12 138
@@ -184,7 +185,7 @@ export default function GainWeightScreen({ onBack, onContinue }) {
         {/* Bottom Navigation Footer */}
         <View style={styles.footer}>
           <TouchableOpacity
-            onPress={() => (onBack ? onBack() : NavigationController.goBack())}
+            onPress={() => navigationActions.goBack(navigation)}
             style={styles.backButton}
             activeOpacity={0.7}
             accessibilityLabel="Go back"
@@ -194,11 +195,7 @@ export default function GainWeightScreen({ onBack, onContinue }) {
 
           <TouchableOpacity
             onPress={() =>
-              onContinue
-                ? onContinue()
-                : NavigationController.goTo('NextOnboardingStep', {
-                    goal: 'gain_weight',
-                  })
+              navigationActions.goToNextGoalScreen(navigation, route)
             }
             style={styles.continueButton}
             activeOpacity={0.85}

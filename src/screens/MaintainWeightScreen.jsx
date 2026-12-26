@@ -20,12 +20,14 @@ import Svg, {
 } from 'react-native-svg';
 //import { NavigationController } from './NavigationController';
 
+import { navigationActions } from './navigationActions';
+
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 const CARD_HORIZONTAL_PADDING = 20;
 const CARD_INNER_WIDTH = SCREEN_WIDTH - CARD_HORIZONTAL_PADDING * 2 - 32;
 const CHART_HEIGHT = 170;
 
-export default function MaintainWeightScreen({ onBack, onContinue }) {
+export default function MaintainWeightScreen({ navigation, route }) {
   // Gentle wave oscillating around a steady target line (y = 85)
   const linePath = `
     M 12 86
@@ -221,10 +223,7 @@ export default function MaintainWeightScreen({ onBack, onContinue }) {
         {/* Bottom Navigation Footer */}
         <View style={styles.footer}>
           <TouchableOpacity
-            onPress={
-              () => console.log('button presed')
-              //  onBack ? onBack() : NavigationController.goBack()
-            }
+            onPress={() => navigationActions.goBack(navigation)}
             style={styles.backButton}
             activeOpacity={0.7}
             accessibilityLabel="Go back"
@@ -235,7 +234,7 @@ export default function MaintainWeightScreen({ onBack, onContinue }) {
           <TouchableOpacity
             onPress={
               () => {
-                console.log('test');
+                navigationActions.goToNextGoalScreen(navigation, route);
               }
               //onContinue
               //</View> ? onContinue()

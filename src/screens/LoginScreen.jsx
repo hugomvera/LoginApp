@@ -1,4 +1,5 @@
-//this is fo rthe login screen //self explanatory just Text and View
+//this is fo rthe login screen
+//self explanatory just Text and View
 //Text is for text
 //Viw is technically like a screen or a window
 //StyleSheet if for styling
@@ -30,13 +31,13 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { ChevronLeft } from 'lucide-react-native';
 
 //this is for the google logo
-import { GoogleLogo } from './GoogleLogo';
+// import { GoogleLogo } from './GoogleLogo';
 
 //this is for the apple logo import fucntion
-import { AppleLogo } from './AppleLogo';
+// import { AppleLogo } from './AppleLogo';
 
 //facebook logo component (same pattern as GoogleLogo / AppleLogo)
-import { FacebookLogo } from './FacebookLogo';
+// import { FacebookLogo } from './FacebookLogo';
 
 //this is for the get calls fetch in javascript
 import { getData, getUser } from './GetData';
@@ -60,8 +61,8 @@ const LoginScreen = () => {
 
     if (navigation.canGoBack()) {
       navigation.goBack();
-    } else if (state?.routeNames?.includes('Home')) {
-      navigation.navigate('Home'); // replace with your fallback route name
+    } else if (state?.routeNames?.includes('Details')) {
+      navigation.navigate('Details');
     }
   };
 
@@ -75,7 +76,7 @@ const LoginScreen = () => {
   const handleLogin = async () => {
     const trimmedEmail = emailText.trim();
     if (!trimmedEmail || !pass) {
-      setErrorMessage('Enter both your email address and password.');
+      setErrorMessage('Email and password combo is wrong.');
       return;
     }
 
@@ -86,8 +87,21 @@ const LoginScreen = () => {
       console.log(g);
       const g1 = await getUser(trimmedEmail, pass);
       console.log(g1);
+
+      const isAuthenticated =
+        g1 === true || g1?.authenticated === true || g1?.success === true;
+
+      if (isAuthenticated) {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: 'Details' }],
+        });
+      } else {
+        setErrorMessage('Email and password combo is wrong.');
+      }
     } catch (err) {
-      setErrorMessage(err?.message || 'Unable to log in. Please try again.');
+      console.error(err);
+      setErrorMessage('Email and password combo is wrong.');
     } finally {
       setIsSubmitting(false);
     }
@@ -130,107 +144,114 @@ const LoginScreen = () => {
             <View style={styles.headerSpacer} />
           </View>
 
-          <Text style={styles.AboveFillText}>Email Address</Text>
-          <TextInput
-            style={styles.textInput}
-            onChangeText={onChangeText}
-            value={emailText}
-            placeholder="Email"
-            placeholderTextColor="#7a7a7a"
-            keyboardType="email-address"
-            autoCapitalize="none"
-            autoCorrect={false}
-            textContentType="emailAddress"
-            height={45}
-          />
-
-          <Text style={styles.AboveFillText}>Password</Text>
-          <TextInput
-            secureTextEntry={true}
-            style={styles.textInput}
-            onChangeText={onPassChange}
-            value={pass}
-            placeholder="Type in Password"
-            placeholderTextColor="#7a7a7a"
-            autoCapitalize="none"
-            autoCorrect={false}
-            textContentType="password"
-            height={45}
-          />
-
-          {errorMessage ? (
-            <Text
-              style={styles.errorText}
-              accessibilityLiveRegion="polite"
-            >
-              {errorMessage}
-            </Text>
-          ) : null}
-
-          <Pressable
-            style={[styles.loginButton, isSubmitting && styles.disabledButton]}
-            disabled={isSubmitting}
-            accessibilityLabel="Click to Log in"
-            onPress={handleLogin}
-          >
-            {isSubmitting ? (
-              <ActivityIndicator color="#ffffff" />
-            ) : (
-              <Text style={styles.buttonLoginText}>Log In</Text>
-            )}
-          </Pressable>
-
-          <Pressable
-            onPress={() => {
-              // TODO: navigate to forgot-password screen
-            }}
-            style={styles.forgotPassButton}
-            accessibilityRole="button"
-          >
-            <Text style={styles.forgotPassLink}>Forgot Password?</Text>
-          </Pressable>
-
-          <Text style={styles.OR}>OR</Text>
-
-          {/* Apple on iOS, Google on Android (and other non-iOS targets) */}
-          {Platform.OS === 'ios' ? (
-            <Pressable
-              style={styles.loginButtonWhite}
-              accessibilityLabel="Click to Log in with Apple"
-              onPress={() => {}}
-            >
-              <AppleLogo
-                size={20}
-                color="#000000"
+          <View style={styles.formSection}>
+            <View style={styles.fieldGroup}>
+              <Text style={styles.AboveFillText}>Email Address</Text>
+              <TextInput
+                style={styles.textInput}
+                onChangeText={onChangeText}
+                value={emailText}
+                placeholder="Email"
+                placeholderTextColor="#7a7a7a"
+                keyboardType="email-address"
+                autoCapitalize="none"
+                autoCorrect={false}
+                textContentType="emailAddress"
               />
-              <Text style={styles.buttonLoginTextBlack}>
-                Continue with Apple
-              </Text>
-            </Pressable>
-          ) : (
-            <Pressable
-              style={styles.loginButtonWhite}
-              accessibilityLabel="Click to Log in with Google"
-              onPress={() => {}}
-            >
-              <GoogleLogo size={20} />
-              <Text style={styles.buttonLoginTextBlack}>
-                Continue with Google
-              </Text>
-            </Pressable>
-          )}
+            </View>
 
-          {/* Facebook under whichever provider button rendered above, same white pill style */}
-          <Pressable
-            style={styles.loginButtonWhite}
-            accessibilityLabel="Click to Log in with Facebook"
-            onPress={() => {}}
-          >
-            <FacebookLogo size={20} />
-            <Text style={styles.buttonLoginTextBlack}>
-              Continue with Facebook
-            </Text>
-          </Pressable>
+            <View style={styles.fieldGroup}>
+              <Text style={styles.AboveFillText}>Password</Text>
+              <TextInput
+                secureTextEntry={true}
+                style={styles.textInput}
+                onChangeText={onPassChange}
+                value={pass}
+                placeholder="Type in Password"
+                placeholderTextColor="#7a7a7a"
+                autoCapitalize="none"
+                autoCorrect={false}
+                textContentType="password"
+              />
+            </View>
+
+            {errorMessage ? (
+              <Text
+                style={styles.errorText}
+                accessibilityLiveRegion="polite"
+              >
+                {errorMessage}
+              </Text>
+            ) : null}
+
+            <Pressable
+              style={[
+                styles.loginButton,
+                isSubmitting && styles.disabledButton,
+              ]}
+              disabled={isSubmitting}
+              accessibilityLabel="Click to Log in"
+              onPress={handleLogin}
+            >
+              {isSubmitting ? (
+                <ActivityIndicator color="#ffffff" />
+              ) : (
+                <Text style={styles.buttonLoginText}>Log In</Text>
+              )}
+            </Pressable>
+
+            <Pressable
+              onPress={() => {
+                // TODO: navigate to forgot-password screen
+              }}
+              style={styles.forgotPassButton}
+              accessibilityRole="button"
+            >
+              <Text style={styles.forgotPassLink}>Forgot Password?</Text>
+            </Pressable>
+          </View>
+
+          {/* <Text style={styles.OR}>OR</Text> */}
+
+          {/* {/1* Apple on iOS, Google on Android (and other non-iOS targets) *1/} */}
+          {/* {Platform.OS === 'ios' ? ( */}
+          {/*   <Pressable */}
+          {/*     style={styles.loginButtonWhite} */}
+          {/*     accessibilityLabel="Click to Log in with Apple" */}
+          {/*     onPress={() => {}} */}
+          {/*   > */}
+          {/*     <AppleLogo */}
+          {/*       size={20} */}
+          {/*       color="#000000" */}
+          {/*     /> */}
+          {/*     <Text style={styles.buttonLoginTextBlack}> */}
+          {/*       Continue with Apple */}
+          {/*     </Text> */}
+          {/*   </Pressable> */}
+          {/* ) : ( */}
+          {/*   <Pressable */}
+          {/*     style={styles.loginButtonWhite} */}
+          {/*     accessibilityLabel="Click to Log in with Google" */}
+          {/*     onPress={() => {}} */}
+          {/*   > */}
+          {/*     <GoogleLogo size={20} /> */}
+          {/*     <Text style={styles.buttonLoginTextBlack}> */}
+          {/*       Continue with Google */}
+          {/*     </Text> */}
+          {/*   </Pressable> */}
+          {/* )} */}
+
+          {/* {/1* Facebook under whichever provider button rendered above, same white pill style *1/} */}
+          {/* <Pressable */}
+          {/*   style={styles.loginButtonWhite} */}
+          {/*   accessibilityLabel="Click to Log in with Facebook" */}
+          {/*   onPress={() => {}} */}
+          {/* > */}
+          {/*   <FacebookLogo size={20} /> */}
+          {/*   <Text style={styles.buttonLoginTextBlack}> */}
+          {/*     Continue with Facebook */}
+          {/*   </Text> */}
+          {/* </Pressable> */}
 
           <Text style={styles.bottomText}>
             We will never post anything without your permission.
@@ -249,26 +270,33 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    padding: 1,
     backgroundColor: '#eaeaea',
     // justifyContent: 'space-evenly',
     // backgroundColor: 'purple',
-    margin: 5,
   },
   scrollContent: {
     flexGrow: 1,
-    paddingBottom: 24,
+    paddingHorizontal: 20,
+    paddingTop: 14,
+    paddingBottom: 28,
+  },
+  formSection: {
+    marginTop: 8,
+  },
+  fieldGroup: {
+    marginBottom: 24,
   },
   AboveFillText: {
     color: 'grey',
     fontWeight: '600',
-    marginBottom: 4,
+    fontSize: 14,
+    marginBottom: 8,
   },
   rowContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     // backgroundColor: 'blue',
-    marginBottom: 24,
+    marginBottom: 42,
   },
   backButton: {
     width: 40,
@@ -287,8 +315,9 @@ const styles = StyleSheet.create({
   },
   forgotPassButton: {
     alignSelf: 'center',
-    marginTop: 20,
-    marginBottom: 20,
+    marginTop: 28,
+    marginBottom: 16,
+    paddingVertical: 6,
   },
   forgotPassLink: {
     color: 'blue',
@@ -298,9 +327,11 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   errorText: {
-    color: '#b00020',
-    fontSize: 13,
-    marginBottom: 10,
+    color: '#ff1744',
+    fontSize: 14,
+    fontWeight: '700',
+    marginTop: -8,
+    marginBottom: 16,
   },
   OR: {
     //flex: 1,
@@ -312,7 +343,8 @@ const styles = StyleSheet.create({
   loginButton: {
     borderRadius: 200,
     backgroundColor: 'purple',
-    height: 50,
+    height: 54,
+    marginTop: 12,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -354,26 +386,27 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     // backgroundColor: 'red',
     flex: 1,
-    fontSize: 18,
+    fontSize: 20,
     fontWeight: '700',
   },
   textInput: {
-    borderRadius: 5,
-    height: 50,
-    margin: 5,
+    borderRadius: 8,
+    height: 54,
     borderWidth: 1,
-    padding: 10,
+    paddingHorizontal: 14,
     fontWeight: '800',
+    fontSize: 16,
     borderColor: 'grey',
     backgroundColor: '#ffffff',
-    marginBottom: 20,
   },
   bottomText: {
     textAlign: 'center',
     color: 'grey',
-    fontSize: 12,
+    fontSize: 12.5,
+    lineHeight: 18,
     marginTop: 'auto',
-    paddingTop: 16,
+    paddingTop: 32,
+    paddingHorizontal: 12,
   },
 });
 

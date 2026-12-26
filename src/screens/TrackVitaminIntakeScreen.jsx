@@ -18,6 +18,7 @@ import Svg, {
   Stop,
 } from 'react-native-svg';
 import { NavigationController } from './NavigationController';
+import { navigationActions } from './navigationActions';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 const CARD_HORIZONTAL_PADDING = 20;
@@ -32,7 +33,7 @@ const NUTRIENTS = [
   { label: 'Vit C', fill: 0.98 },
 ];
 
-export default function TrackVitaminIntakeScreen({ onBack, onContinue }) {
+export default function TrackVitaminIntakeScreen({ navigation, route }) {
   const labelWidth = 48;
   const trackX = labelWidth + 8;
   const trackWidth = 248;
@@ -184,7 +185,7 @@ export default function TrackVitaminIntakeScreen({ onBack, onContinue }) {
         {/* Bottom Navigation Footer */}
         <View style={styles.footer}>
           <TouchableOpacity
-            onPress={() => (onBack ? onBack() : NavigationController.goBack())}
+            onPress={() => navigationActions.goBack(navigation)}
             style={styles.backButton}
             activeOpacity={0.7}
             accessibilityLabel="Go back"
@@ -194,11 +195,7 @@ export default function TrackVitaminIntakeScreen({ onBack, onContinue }) {
 
           <TouchableOpacity
             onPress={() =>
-              onContinue
-                ? onContinue()
-                : NavigationController.goTo('NextOnboardingStep', {
-                    goal: 'track_vitamin_intake',
-                  })
+              navigationActions.goToNextGoalScreen(navigation, route)
             }
             style={styles.continueButton}
             activeOpacity={0.85}
